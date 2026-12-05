@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080807">
+  <meta name="description" content="A special black-and-gold birthday celebration for Precious Opoku.">
+  <title>Precious Opoku | Birthday Celebration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#d5b46a;--gold2:#f0d99d;--black:#080807;--panel:#11110f;--muted:#aaa397}
+    *{box-sizing:border-box}
+    html,body{height:100%;overflow:hidden}
+    body{margin:0;background:var(--black);color:#f7f3e9;font-family:Manrope,Arial,sans-serif;overflow:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#d5b46a .7px,transparent .7px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+    .wrap{width:min(1120px,92%);margin:auto}
+    .gold{color:var(--gold2)}
+    .eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-size:.68rem}
+    h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+    h1{font-size:clamp(3.4rem,10vw,7.5rem);line-height:.88;margin:20px 0}
+    h2{font-size:clamp(2.4rem,6vw,4.2rem);margin:0 0 14px}
+    p{line-height:1.8;color:#c9c2b5}
+    #book{position:fixed;inset:0;overflow:hidden}
+    .page{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:94px 0 78px;overflow:hidden;opacity:0;visibility:hidden;transform:translateX(100%);transition:transform .65s cubic-bezier(.22,.75,.2,1),opacity .45s ease,visibility .65s;background:var(--black)}
+    .page.active{opacity:1;visibility:visible;transform:translateX(0);z-index:2}
+    .page.before{transform:translateX(-100%)}
+    .page .wrap{max-height:100%;overflow:hidden}
+    .hero{width:100%;min-height:0;height:100%;display:grid;place-items:center;text-align:center;position:relative;padding:0;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:min(76vw,650px);aspect-ratio:1;border:1px solid #b9954b35;border-radius:50%;box-shadow:0 0 100px #b9954b12,inset 0 0 100px #b9954b0b;z-index:-1}
+    .hero-photo{width:clamp(150px,25vw,235px);height:clamp(190px,31vw,290px);object-fit:cover;object-position:center 25%;border:1px solid var(--gold);padding:7px;background:#0b0b09;box-shadow:0 18px 65px #000}
+    .hero .sub{max-width:590px;margin:20px auto 30px}
+    .date{font-family:"Cormorant Garamond",serif;color:var(--gold2);font-size:1.5rem;letter-spacing:.18em}
+    .enter,.nav a{color:var(--gold2);text-decoration:none}
+    .enter{display:inline-block;border:1px solid var(--gold);padding:14px 25px;letter-spacing:.13em;text-transform:uppercase;font-size:.72rem;margin-top:12px;transition:.25s}
+    .enter:hover{background:var(--gold);color:#090908}
+    nav{position:fixed;top:0;left:0;right:0;z-index:20;background:#080807ef;border-bottom:1px solid #d5b46a35;backdrop-filter:blur(12px)}
+    .nav{display:flex;justify-content:center;gap:clamp(15px,4vw,42px);padding:23px 0;flex-wrap:wrap}
+    .nav a{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+    section{width:100%;padding:0;position:relative}
+    .intro{text-align:center;max-width:760px;margin:0 auto 18px}
+    .page-controls{position:fixed;z-index:30;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px max(4%,calc((100% - 1120px)/2));background:#080807ed;border-top:1px solid #d5b46a35}
+    .page-controls button{background:transparent;color:var(--gold2);border:1px solid var(--gold);padding:10px 18px;font:inherit;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+    .page-controls button:disabled{opacity:.35}
+    .page-count{color:var(--muted);font-size:.7rem;letter-spacing:.15em}
+    .page-content{width:100%;max-height:100%;display:flex;flex-direction:column;justify-content:center}
+    .page-content .about-grid{margin-top:16px}
+    .page-content .gallery{margin-top:16px}
+    .rule{width:62px;height:1px;background:var(--gold);margin:24px auto}
+    .about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:55px;align-items:center;margin-top:45px}
+    .about-grid img{width:100%;max-height:560px;object-fit:cover;object-position:center 25%;border:1px solid #b9954b80;padding:8px;background:#10100e}
+    .message{border-left:1px solid var(--gold);padding:12px 0 12px 27px}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+    .gallery img{width:100%;height:360px;object-fit:cover;border:1px solid #b9954b75;padding:6px;background:#111}
+    .wishes{background:linear-gradient(180deg,transparent,#17140e 50%,transparent)}
+    .wish-card{max-width:780px;margin:35px auto 0;border:1px solid #b9954b70;background:#0e0e0c;padding:clamp(25px,5vw,55px);text-align:center}
+    .wish-card p{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.25rem,2.7vw,1.7rem);color:#e8dfce}
+    .video-page .page-content{width:92%;max-width:1120px;height:100%;margin:auto;justify-content:center}
+    .video-page h2{margin-bottom:18px;text-align:center}
+    .video-page .eyebrow{text-align:center}
+    .video-grid{width:100%;height:58vh;max-height:500px;min-height:300px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;margin:12px auto}
+    .video-grid video:nth-child(3){grid-column:1 / -1;width:68%;justify-self:center}
+    .video-grid video{width:100%;height:100%;min-height:0;display:block;object-fit:contain;background:#000;border:1px solid var(--gold);padding:4px}
+    .qrbox{border:1px dashed #b9954b85;padding:35px 20px;text-align:center;max-width:600px;margin:35px auto 0;background:#10100d}
+    .qr-placeholder{width:150px;height:150px;margin:20px auto;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:1.2rem}
+    footer{text-align:center;padding:45px 15px;border-top:1px solid #b9954b35;color:#8f887b;font-size:.75rem;letter-spacing:.1em}
+    .music-note{font-size:.78rem;color:#9c9487;margin-top:18px}
+    @media(max-width:720px){
+      .about-grid{grid-template-columns:.8fr 1.2fr;gap:14px}
+      .about-grid img{max-height:34vh}
+      .message p{font-size:.78rem;line-height:1.45}
+      .gallery{grid-template-columns:1fr 1fr}
+      .gallery img{height:30vh}
+      .nav{gap:13px;padding:19px 0}
+      .nav a{font-size:.62rem}
+      .page{padding:84px 0 70px}
+      .page-content h2{font-size:clamp(1.9rem,7vw,3rem)}
+      .page-content .intro p{font-size:.75rem;line-height:1.45}
+      .video-page .video-grid{height:54vh;min-height:280px;gap:10px}
+      .wish-card{padding:18px}
+      .wish-card p{font-size:1.1rem;line-height:1.45}
+      .hero-photo{width:clamp(105px,24vw,165px);height:clamp(125px,28vw,190px)}
+      .hero .sub{font-size:.8rem;line-height:1.5;margin:12px auto 16px}
+      .hero h1{font-size:clamp(3rem,12vw,5rem);margin:12px 0}
+    }
+    @media(max-width:430px){
+      .gallery img{height:27vh}
+      .about-grid{grid-template-columns:1fr 1fr}
+      .message{padding-left:12px}
+      .message p{font-size:.69rem}
+      .page-controls button{padding:9px 12px;font-size:.62rem}
+      .video-page .page-content{width:94%}
+      .video-page .video-grid{height:52vh;gap:8px}
+      .video-grid video:nth-child(3){width:82%}
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Page navigation"><div class="nav wrap">
+    <a href="#home" data-page="0">Home</a><a href="#about" data-page="1">About</a><a href="#wishes" data-page="2">Wishes</a><a href="#memories" data-page="3">Memories</a><a href="#videos" data-page="4">Moments</a><a href="#surprise" data-page="5">Surprise</a>
+  </div></nav>
+  <main id="book">
+    <div class="page active" id="page-home" data-index="0"><div class="wrap page-content"><header class="hero" id="home">
+      <div class="wrap">
+        <div class="eyebrow">A special celebration</div>
+        <div class="eyebrow" style="margin-top:27px">Celebrating</div>
+        <h1><span class="gold">Precious</span><br>Opoku</h1>
+        <div class="date">05 · 12 · 2006</div>
+        <p class="sub">A day to celebrate you, the memories you make, and all the wonderful moments still ahead.</p>
+        <a class="enter" href="#about">Enter the celebration</a>
+        <div class="music-note">A birthday soundtrack is planned for this experience.</div>
+      </div>
+    </header></div></div>
+
+    <div class="page" id="page-about" data-index="1"><div class="wrap page-content"><section id="about">
+      <div class="intro"><div class="eyebrow">A little appreciation</div><h2>Today is all about <span class="gold">you</span>.</h2><div class="rule"></div></div>
+      <div class="about-grid">
+        <img src="Media/42034.webp" alt="Memory 1">
+        <div class="message">
+          <div class="eyebrow">Dear Precious</div>
+          <h2 class="gold">To my wonderful cousin</h2>
+          <p>Today is a reminder to celebrate the person you are and the joy you bring to the people around you. May this new chapter bring you more reasons to smile, new opportunities to grow, and memories worth keeping.</p>
+          <p>Keep being yourself, keep reaching for your dreams, and never forget that your family is cheering you on.</p>
+          <p class="gold" style="font-family:'Cormorant Garamond',serif;font-size:1.5rem">With warm wishes, from your cousin.</p>
+        </div>
+      </div>
+    </section></div></div>
+
+    <div class="page" id="page-wishes" data-index="2"><div class="wrap page-content"><section class="wishes" id="wishes">
+      <div class="intro"><div class="eyebrow">Birthday wishes</div><h2>May your year <span class="gold">shine</span>.</h2></div>
+      <div class="wish-card">
+        <div class="eyebrow">For Precious Opoku</div>
+        <p>May happiness find you in the little things, courage meet you in every challenge, and success follow the hard work you put into your dreams. May this year be filled with genuine laughter, good people, beautiful experiences and countless blessings.</p>
+        <div class="rule"></div><div class="date">Happy Birthday, Precious</div>
+      </div>
+    </section></div></div>
+
+    <div class="page" id="page-memories" data-index="3"><div class="wrap page-content"><section id="memories">
+      <div class="intro"><div class="eyebrow">Captured moments</div><h2>Little pieces of <span class="gold">memory</span>.</h2><p>A few photographs to make this celebration feel truly yours.</p></div>
+      <div class="gallery">
+        <img src="Media/42038.webp" alt="Memory 2">
+        <img src="Media/42034.webp" alt="Memory 1">
+        <img src="Media/42039(1).webp" alt="Memory 3">
+      </div>
+    </section></div></div>
+
+    <div class="page video-page" id="page-videos" data-index="4" aria-label="Birthday videos">
+      <div class="page-content">
+        <div class="eyebrow">Special moments</div>
+        <h2>Moments worth <span class="gold">replaying.</span></h2>
+        <div class="video-grid">
+          <video src="Media/42036.mp4" controls playsinline preload="metadata"></video>
+          <video src="Media/42037.mp4" controls playsinline preload="metadata"></video>
+          <video src="Media/42041.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-surprise" data-index="5"><div class="wrap page-content"><section id="surprise">
+      <div class="intro"><div class="eyebrow">One more thing</div><h2>A little <span class="gold">surprise</span>.</h2><p>Precious, may the days ahead be brighter than you imagined. Keep this page as a small reminder that you are appreciated.</p></div>
+      <div class="qrbox">
+        <div class="eyebrow">Your birthday keepsake</div>
+        <div class="qr-placeholder">QR<br>COMING SOON</div>
+        <p>The final QR code will be created after the website has a public hosting link.</p>
+      </div>
+    </section><footer>MADE WITH WARM WISHES · PRECIOUS OPOKU · 05 DECEMBER</footer></div></div>
+  </main>
+
+  <div class="page-controls"><button id="prevPage" type="button">← Previous</button><span class="page-count" id="pageCount">01 / 06</span><button id="nextPage" type="button">Next →</button></div>
+
+  <audio id="birthdayMusic" preload="auto" loop>
+    <source src="Media/Sia - Unstoppable (Official Audio).mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const pages=[...document.querySelectorAll('.page')];
+    const pageLinks=[...document.querySelectorAll('[data-page]')];
+    const pageCount=document.getElementById('pageCount');
+    let currentPage=0;
+    function showPage(next){
+      const target=Math.max(0,Math.min(pages.length-1,next));
+      if(target===currentPage)return;
+      pages.forEach((page,i)=>{
+        page.classList.toggle('active',i===target);
+        page.classList.toggle('before',i<target);
+      });
+      currentPage=target;
+      pageCount.textContent=String(target+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+      document.getElementById('prevPage').disabled=target===0;
+      document.getElementById('nextPage').disabled=target===pages.length-1;
+      pageLinks.forEach(link=>link.setAttribute('aria-current',Number(link.dataset.page)===target?'page':'false'));
+    }
+    pageLinks.forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showPage(Number(link.dataset.page));}));
+    document.getElementById('prevPage').addEventListener('click',()=>showPage(currentPage-1));
+    document.getElementById('nextPage').addEventListener('click',()=>showPage(currentPage+1));
+    document.addEventListener('keydown',event=>{if(event.key==='ArrowRight')showPage(currentPage+1);if(event.key==='ArrowLeft')showPage(currentPage-1);});
+    const music=document.getElementById('birthdayMusic');
+    let musicStarted=false;
+    async function startMusic(){
+      if(musicStarted)return;
+      try{
+        await music.play();
+        musicStarted=true;
+      }catch(e){
+        musicStarted=false;
+        alert('The song could not start. Please check that the MP3 file is inside the Media folder and that its filename matches the code.');
+      }
+    }
+    document.querySelector('.enter').addEventListener('click',async event=>{
+      event.preventDefault();
+      await startMusic();
+      showPage(1);
+    });
+  </script>
+</body>
+</html>
